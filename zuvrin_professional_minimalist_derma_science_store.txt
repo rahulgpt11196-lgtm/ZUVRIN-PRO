@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZUVRIN PROFESSIONAL — Honest. Clinical. Professional.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0F172A',
+              charcoal: '#1E293B',
+              slate: '#475569',
+              surface: '#F4F7FA',
+              border: '#E2E8F0',
+              teal: '#0F766E',
+              indigo: '#4338CA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #ECFEFF 0%, #EEF2FF 48%, #FDF2F8 100%);
+    }
+    .announcement-gradient {
+      background: linear-gradient(90deg, #0F766E 0%, #1D4ED8 50%, #4338CA 100%);
+    }
+    .btn-primary-gradient {
+      background: linear-gradient(135deg, #0F766E 0%, #1E40AF 100%);
+    }
+    .btn-primary-gradient:hover {
+      background: linear-gradient(135deg, #0D9488 0%, #2563EB 100%);
+    }
+    .shipping-gradient {
+      background: linear-gradient(90deg, #0D9488 0%, #0EA5E9 55%, #6366F1 100%);
+    }
+    /* Custom minimalist bottle, tube & kit-box artwork */
+    .product-shadow {
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+    }
+    .dropper-cap {
+      background: linear-gradient(90deg, #171717 0%, #3a3a3a 45%, #111111 100%);
+    }
+    .amber-glass {
+      background: linear-gradient(90deg, #18181b 0%, #2e2e32 38%, #18181b 100%);
+    }
+    .frosted-glass {
+      background: linear-gradient(90deg, #e4e4e7 0%, #f4f4f5 45%, #d4d4d8 100%);
+    }
+    .tube-body {
+      background: linear-gradient(90deg, #f4f4f5 0%, #ffffff 45%, #e4e4e7 100%);
+    }
+    .kit-box-front {
+      background: linear-gradient(135deg, #1f1f22 0%, #111111 65%, #26262a 100%);
+    }
+    .kit-box-side {
+      background: linear-gradient(180deg, #2d2d32 0%, #171719 100%);
+    }
+    /* Color-coded Professional Kit themes */
+    .kit-card-hover {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .kit-card-hover:hover {
+      transform: translateY(-4px);
+    }
+    .kit-theme-plum {
+      --kit-front: linear-gradient(145deg, #4A233A 0%, #7C3AED 0%, #6D2849 48%, #C06C84 100%);
+      --kit-side: linear-gradient(180deg, #351629 0%, #561F3A 100%);
+      --kit-accent: #F9A8D4;
+    }
+    .kit-theme-amber {
+      --kit-front: linear-gradient(145deg, #D97706 0%, #F59E0B 48%, #FDE68A 100%);
+      --kit-side: linear-gradient(180deg, #92400E 0%, #B45309 100%);
+      --kit-accent: #FFFBEB;
+    }
+    .kit-theme-aqua {
+      --kit-front: linear-gradient(145deg, #0369A1 0%, #0EA5E9 52%, #38BDF8 100%);
+      --kit-side: linear-gradient(180deg, #0C4A6E 0%, #075985 100%);
+      --kit-accent: #E0F2FE;
+    }
+    .kit-theme-rose {
+      --kit-front: linear-gradient(145deg, #9F1239 0%, #BE185D 45%, #D8B4FE 100%);
+      --kit-side: linear-gradient(180deg, #6B0E38 0%, #831843 100%);
+      --kit-accent: #FCE7F3;
+    }
+    .kit-theme-mint {
+      --kit-front: linear-gradient(145deg, #0F766E 0%, #0D9488 50%, #34D399 100%);
+      --kit-side: linear-gradient(180deg, #115E59 0%, #134E4A 100%);
+      --kit-accent: #CCFBF1;
+    }
+    .kit-theme-sage {
+      --kit-front: linear-gradient(145deg, #3F6212 0%, #65A30D 52%, #A3B18A 100%);
+      --kit-side: linear-gradient(180deg, #2B450C 0%, #365314 100%);
+      --kit-accent: #ECFCCB;
+    }
+    .kit-box-themed-front {
+      background: var(--kit-front);
+    }
+    .kit-box-themed-side {
+      background: var(--kit-side);
+    }
+    /* Hide scrollbar for horizontal pill filters on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .drawer-transition {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+<body class="antialiased selection:bg-teal-700 selection:text-white">
+
+  <!-- 1) Top Announcement Bar -->
+  <div class="announcement-gradient text-white text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center font-medium">
+    <span>Free shipping on orders above ₹499</span>
+    <span class="mx-2 opacity-50">|</span>
+    <span>Dermatologist-tested clinical formulations</span>
+  </div>
+
+  <!-- 2) Sticky Header Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 -ml-2 text-brand-black hover:text-teal-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-1.5 tracking-[0.2em] font-semibold text-sm sm:text-base text-brand-black uppercase">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-teal-500 to-indigo-600 inline-block"></span>
+          ZUVRIN <span class="font-light text-teal-700 hidden sm:inline">PROFESSIONAL</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center space-x-7 text-[13px] font-medium text-brand-charcoal">
+          <a href="#shop" onclick="filterProducts('All')" class="hover:text-teal-700 transition">Shop All</a>
+          <a href="#shop" onclick="filterProducts('Serums')" class="hover:text-teal-700 transition">Serums</a>
+          <a href="#shop" onclick="filterProducts('Cleansers')" class="hover:text-teal-700 transition">Cleansers</a>
+          <a href="#shop" onclick="filterProducts('Sunscreens')" class="hover:text-teal-700 transition">Sunscreens</a>
+          <a href="#kits" class="hover:text-indigo-700 transition font-semibold">Professional Kits</a>
+          <a href="#brand-brief" class="hover:text-teal-700 transition">Brand Brief</a>
+          <a href="#about" class="hover:text-teal-700 transition">About</a>
+        </nav>
+
+        <!-- Right Controls: Live Search Toggle & Cart -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <button id="search-toggle-btn" aria-label="Toggle search" class="p-2 text-brand-black hover:text-teal-700 transition">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+          </button>
+          <button id="cart-toggle-btn" aria-label="Open cart" class="p-2 relative text-brand-black hover:text-teal-700 transition">
+            <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span id="cart-badge" class="absolute top-1 right-0.5 bg-gradient-to-r from-teal-600 to-indigo-600 text-white text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expandable Live Search Bar -->
+    <div id="search-bar" class="hidden border-t border-brand-border bg-white px-4 py-3">
+      <div class="max-w-2xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-brand-slate shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="Search products, actives, or kits (e.g., Niacinamide, SPF, Bridal)..." class="w-full text-sm bg-transparent focus:outline-none text-brand-black placeholder-neutral-400" />
+        <button id="search-close-btn" class="text-[11px] font-semibold uppercase tracking-wider text-brand-slate hover:text-brand-black">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-brand-border bg-white px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#shop" onclick="filterProducts('All'); toggleMobileNav();" class="block py-1">Shop All</a>
+      <a href="#shop" onclick="filterProducts('Serums'); toggleMobileNav();" class="block py-1">Serums</a>
+      <a href="#shop" onclick="filterProducts('Cleansers'); toggleMobileNav();" class="block py-1">Cleansers</a>
+      <a href="#shop" onclick="filterProducts('Sunscreens'); toggleMobileNav();" class="block py-1">Sunscreens</a>
+      <a href="#kits" onclick="toggleMobileNav();" class="block py-1 font-semibold">Professional Kits</a>
+      <a href="#brand-brief" onclick="toggleMobileNav();" class="block py-1">Brand Brief</a>
+      <a href="#about" onclick="toggleMobileNav();" class="block py-1 border-t border-brand-border pt-3 text-brand-slate">About</a>
+    </div>
+  </header>
+
+  <!-- 3) Hero Section -->
+  <section class="border-b border-brand-border hero-gradient">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[500px] lg:min-h-[580px]">
+      <!-- Typography Column -->
+      <div class="flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-16 lg:py-24">
+        <span class="inline-flex self-start items-center gap-1.5 rounded-full bg-white/80 border border-teal-200 text-teal-800 text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase px-3.5 py-1.5 mb-5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+          Dermatologist-Grade Skincare
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight text-brand-black leading-[1.08] mb-5">
+          Honest.<br /><span class="text-teal-700">Clinical.</span><br /><span class="text-indigo-700">Professional.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-brand-slate leading-relaxed max-w-md mb-8">
+          Transparent active concentrations formulated for real results. Zero fragrance, zero parabens, and clinic-grade efficacy curated for sensitive skin &amp; stressed scalps.
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#shop" class="inline-flex items-center justify-center rounded-full btn-primary-gradient text-white text-xs sm:text-sm font-medium tracking-wide px-8 py-3.5 shadow-md hover:shadow-lg transition">
+            Shop Formulations
+          </a>
+          <a href="#kits" class="inline-flex items-center justify-center rounded-full bg-white/80 border border-indigo-300 text-indigo-800 text-xs sm:text-sm font-medium tracking-wide px-7 py-3.5 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">
+            Explore Salon Kits
+          </a>
+        </div>
+        <div class="mt-10 pt-8 border-t border-slate-300/60 grid grid-cols-3 gap-4 max-w-md">
+          <div>
+            <p class="text-lg font-semibold text-teal-800">100%</p>
+            <p class="text-[11px] text-brand-slate mt-0.5">Active Disclosure</p>
+          </div>
+          <div>
+            <p class="text-lg font-semibold text-indigo-800">pH</p>
+            <p class="text-[11px] text-brand-slate mt-0.5">Balanced Formulas</p>
+          </div>
+          <div>
+            <p class="text-lg font-semibold text-rose-700">Clean</p>
+            <p class="text-[11px] text-brand-slate mt-0.5">Paraben &amp; LLP-Free</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Clinical Composition -->
+      <div class="relative bg-gradient-to-br from-teal-100/70 via-sky-100/60 to-purple-100/70 flex items-center justify-center px-6 py-14 overflow-hidden">
+        <div class="relative flex items-end justify-center gap-4 sm:gap-6">
+          <!-- Left Bottle: Niacinamide -->
+          <div class="flex flex-col items-center transform -rotate-2">
+            <div class="w-4 h-7 bg-brand-black rounded-t-sm"></div>
+            <div class="w-9 h-4 dropper-cap"></div>
+            <div class="w-24 sm:w-28 h-40 sm:h-48 amber-glass product-shadow flex items-end p-2.5">
+              <div class="w-full h-[78%] bg-white p-2.5 flex flex-col justify-between border-t-4 border-amber-400">
+                <div>
+                  <p class="text-[7px] font-bold tracking-[0.16em] uppercase text-brand-black">ZUVRIN</p>
+                  <p class="text-[5.5px] text-amber-700 tracking-wider font-semibold">PROFESSIONAL</p>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold leading-tight text-brand-black">Niacinamide<br>10%</p>
+                  <p class="text-[7px] text-amber-700 mt-1 font-medium">+ Zinc 1%</p>
+                </div>
+                <div class="border-t border-neutral-200 pt-1 flex justify-between text-[6px] text-neutral-500">
+                  <span>pH 5.5</span>
+                  <span>30 ml</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centerpiece: Professional Kit Box -->
+          <div class="flex items-stretch product-shadow z-10 -mb-2 kit-theme-plum rounded-[4px] overflow-hidden">
+            <div class="w-5 kit-box-themed-side border-r border-black/15"></div>
+            <div class="relative w-32 sm:w-36 h-52 sm:h-60 kit-box-themed-front text-white p-3.5 flex flex-col justify-between border border-white/15">
+              <span class="absolute top-0 left-0 right-0 h-1 bg-pink-300"></span>
+              <div class="border-b border-white/25 pb-2 pt-0.5">
+                <p class="text-[7.5px] font-bold tracking-[0.18em] uppercase">ZUVRIN</p>
+                <p class="text-[5.5px] text-pink-100 tracking-wider">CLINICAL PROTOCOL</p>
+              </div>
+              <div>
+                <p class="text-[14px] font-bold leading-tight">Anti-Pigment<br>8-Step Kit</p>
+                <p class="text-[8px] text-pink-100 mt-1.5">Salon-Grade System</p>
+              </div>
+              <div class="border-t border-white/25 pt-2 flex justify-between text-[6.5px] text-pink-100 uppercase tracking-wider">
+                <span>Derma-Tested</span>
+                <span>8 Steps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Tube: SPF 50 -->
+          <div class="flex flex-col items-center transform rotate-2">
+            <div class="w-24 sm:w-28 h-40 sm:h-48 tube-body product-shadow border border-sky-200 border-t-4 border-t-sky-500 flex flex-col justify-between p-2.5">
+              <div class="border-b border-neutral-200 pb-1 flex justify-between text-[6px]">
+                <span class="font-bold tracking-[0.14em] text-brand-black">ZUVRIN</span>
+                <span class="text-sky-700 font-semibold">50 g</span>
+              </div>
+              <div>
+                <p class="text-[12px] font-bold leading-tight text-brand-black">SPF 50<br>PA++++</p>
+                <p class="text-[7px] text-sky-700 mt-1 font-medium">Transparent Gel</p>
+              </div>
+              <div class="bg-sky-600 text-white text-[5.5px] uppercase tracking-widest text-center py-0.5 rounded-sm">
+                Zero White Cast
+              </div>
+            </div>
+            <div class="w-9 h-4 bg-brand-black"></div>
+          </div>
+        </div>
+        <span class="hidden sm:block absolute bottom-5 right-6 text-[10px] tracking-[0.18em] uppercase text-slate-600 font-semibold">
+          Avir Beauty Essence
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Brief / Our Philosophy Section -->
+  <section id="brand-brief" class="bg-white border-b border-brand-border py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- 1. Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-brand-border">
+        <div class="max-w-3xl">
+          <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-teal-700">Brand Brief &amp; Clinical Philosophy</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-brand-black mt-2 leading-tight">
+            ZUVRIN — Clinical Therapy for Sensitive Skin &amp; Hair
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate mt-2.5 leading-relaxed">
+            Marketed By: <span class="text-brand-black font-medium">Avir Beauty Essence</span>, Plot no. 8, H.NO. 1333, Suleman Nagar Ghaziabad U.P. 201007 | Customer Care No.: <a href="tel:+919870253454" class="text-teal-700 font-medium hover:underline">+91 9870253454</a> | Email: <a href="mailto:info@abessence.in" class="text-teal-700 font-medium hover:underline">info@abessence.in</a> | Website: <a href="https://www.abessence.in" target="_blank" rel="noopener noreferrer" class="text-indigo-700 font-medium hover:underline">www.abessence.in</a>
+          </p>
+        </div>
+        <div class="self-start lg:self-auto shrink-0">
+          <span class="inline-flex items-center rounded-full btn-primary-gradient text-white text-[11px] font-medium tracking-wide px-5 py-2 shadow-sm">
+            Clinical Therapy. Zero Compromise.
+          </span>
+        </div>
+      </div>
+
+      <!-- 2. Name Etymology Card -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 mb-6 border-b border-slate-200">
+          <div>
+            <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-indigo-700 mb-1">Name Etymology</p>
+            <h3 class="text-lg font-semibold text-brand-black">
+              ZUVRIN <span class="text-sm font-normal text-brand-slate">— pronounced <em class="not-italic font-medium text-brand-charcoal">Zoov-rin</em></span>
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-teal-800">
+            “Pure Cellular Renewal &amp; Clinical Recovery.”
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-200 rounded-lg p-5">
+            <p class="text-base font-bold tracking-wider text-purple-800 mb-1">ZUV</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              from French <span class="text-purple-900 font-semibold">Jouvence</span> (cellular youth &amp; renewal)
+            </p>
+          </div>
+          <div class="bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 rounded-lg p-5">
+            <p class="text-base font-bold tracking-wider text-teal-800 mb-1">R</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              from clinical <span class="text-teal-900 font-semibold">Recovery &amp; Repair</span>
+            </p>
+          </div>
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-lg p-5">
+            <p class="text-base font-bold tracking-wider text-amber-800 mb-1">-IN</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              a clean pharmaceutical suffix inspired by Korean <span class="text-amber-900 font-semibold">-rin</span>, meaning pure, clear, and calm
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. The Brand Story (Genesis) & A Sharper Brand Story -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-teal-700">1. The Brand Story (Genesis)</p>
+          <p class="text-sm text-brand-slate leading-relaxed">
+            Modern skincare and haircare often force a choice between harsh active treatments that irritate the skin and gentle products that fail to deliver visible results. <strong class="text-brand-black font-semibold">ZUVRIN</strong> was created to end that compromise.
+          </p>
+          <p class="text-sm text-brand-slate leading-relaxed">
+            Marketed by <span class="text-brand-black font-medium">Avir Beauty Essence</span>, ZUVRIN blends minimalist clinical pharmacology with clean-beauty safety standards. Every formulation is strictly silicone-oil free, paraben-free, and liquid light paraffin (LLP)-free, designed to calm reactivity while restoring the natural lipid barrier of both skin and scalp. Whether it is a 30 ml active facial serum or a 100 ml therapeutic hair serum, ZUVRIN focuses on physiological pH calibration, targeted efficacy, and zero unnecessary fillers.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-gradient-to-br from-teal-50 via-sky-50 to-indigo-50 border-l-4 border-teal-600 border-y border-r border-teal-200 rounded-r-xl p-6 sm:p-7 shadow-sm">
+          <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-teal-800 mb-3">A Sharper Brand Story</p>
+          <p class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">
+            “Sensitive skin and stressed scalps don’t need more ingredients—they need the right ones, in peace with the barrier. ZUVRIN is formulated for people tired of choosing between harsh actives that sting and gentle formulas that do nothing. Marketed by Avir Beauty Essence, every bottle—from 30 ml active facial serums to 100 ml scalp therapies—is pH-calibrated, minimalist, and strictly free from parabens, silicone oils, and liquid light paraffin (LLP). No fillers. No masking fragrance. Just calm, clinical recovery.”
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Brand Positioning & Tagline Options -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 border-t border-brand-border">
+        <div class="lg:col-span-6 border border-sky-200 bg-sky-50/40 rounded-xl p-6 sm:p-7">
+          <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-sky-800 mb-2">2. Core Positioning</p>
+          <p class="text-sm text-brand-charcoal leading-relaxed font-medium">
+            Minimalist, dermatologist-grade clinical therapy engineered specifically for sensitive, reactive skin and stressed scalps.
+          </p>
+          <div class="mt-5 pt-5 border-t border-sky-200/70 space-y-1 text-xs">
+            <p class="text-slate-600">Marketed By: <span class="font-semibold text-brand-black">Avir Beauty Essence</span></p>
+            <p class="text-slate-600">Customer Care: <a href="tel:+919870253454" class="text-teal-700 font-semibold hover:underline">+91 9870253454</a></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 border border-indigo-200 bg-indigo-50/40 rounded-xl p-6 sm:p-7">
+          <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-indigo-800 mb-2">Tagline Options</p>
+          <p class="text-sm font-semibold text-brand-black mb-4">
+            Primary: Clinical Therapy. Zero Compromise.
+          </p>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700 mb-2">Alternative Taglines</p>
+          <ul class="space-y-1.5 text-xs text-slate-700">
+            <li>• Calm the Barrier. Restore the Balance.</li>
+            <li>• Precision Care for Sensitive Skin &amp; Hair.</li>
+            <li>• Medicated Simplicity. Proven Recovery.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Core Formulation Pillars (3-column grid) -->
+      <div>
+        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-teal-700 mb-5">3. Core Formulation Pillars</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border border-teal-200 bg-teal-50/50 rounded-xl p-6 sm:p-7">
+            <span class="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-teal-600 text-white text-xs font-bold mb-3">01</span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-teal-900 mb-2">Barrier-First Philosophy</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Every serum and cleanser is formulated to respect the acid mantle and prevent post-treatment dryness, itching, or rebound inflammation.
+            </p>
+          </div>
+
+          <div class="border border-rose-200 bg-rose-50/50 rounded-xl p-6 sm:p-7">
+            <span class="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-rose-600 text-white text-xs font-bold mb-3">02</span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-rose-900 mb-2">Clean Clinical Exclusions</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              100% free from parabens, silicone oils, liquid light paraffin (LLP), and heavy synthetic masking fragrances.
+            </p>
+          </div>
+
+          <div class="border border-indigo-200 bg-indigo-50/50 rounded-xl p-6 sm:p-7">
+            <span class="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-indigo-600 text-white text-xs font-bold mb-3">03</span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-900 mb-2">Minimalist Medicated Identity</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Presented in a crisp clinical design—clean typography, sentence-case clinical subtext, and transparent active disclosures—so consumers and professionals know exactly what they are applying.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Ready-to-Use Packaging & Social Media Copy -->
+      <div>
+        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-teal-700 mb-5">4. Ready-to-Use Packaging &amp; Social Media Copy</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Packaging / Monocarton -->
+          <div class="border border-amber-200 bg-amber-50/40 rounded-xl p-6 sm:p-7 space-y-4">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-amber-900 mb-1.5">For Packaging Back Panel (Monocarton / Label)</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                ZUVRIN delivers targeted clinical therapy for sensitive skin and hair. Formulated without parabens, silicone oils, or liquid light paraffin, each active blend works in harmony with your natural barrier to soothe, repair, and protect. Dermatologist-grade simplicity for daily resilience. Marketed By: Avir Beauty Essence.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-amber-200/70">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Packaging / Monocarton One-Liner</p>
+              <p class="text-xs font-medium text-brand-black leading-relaxed">
+                ZUVRIN — Minimalist clinical therapy for sensitive skin &amp; hair. Pure barrier repair, zero compromise.
+              </p>
+            </div>
+          </div>
+
+          <!-- Instagram / WhatsApp -->
+          <div class="border border-emerald-200 bg-emerald-50/40 rounded-xl p-6 sm:p-7 space-y-4">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-900 mb-1.5">For Instagram Bio / WhatsApp Profile</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                ZUVRIN | Clinical Therapy for Sensitive Skin &amp; Hair • Minimalist • Barrier-Safe • Paraben &amp; LLP-Free • Marketed By: Avir Beauty Essence
+              </p>
+            </div>
+            <div class="pt-4 border-t border-emerald-200/70">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 mb-1">Instagram / WhatsApp One-Liner</p>
+              <p class="text-xs font-medium text-brand-black leading-relaxed">
+                ZUVRIN | Pure Cellular Renewal &amp; Calm Recovery for Sensitive Skin &amp; Hair. Paraben, Silicone &amp; LLP-Free.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4) & 5) Retail Product Catalog & Interactive Filter Pills -->
+  <main id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-slate">Clinical Formulations</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-brand-black mt-1">Shop All Products</h2>
+      </div>
+      <p id="product-count" class="text-xs text-brand-slate font-medium">Showing 12 products</p>
+    </div>
+
+    <!-- Pill Filter Bar -->
+    <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8 border-b border-brand-border" id="filter-bar">
+      <button onclick="filterProducts('All')" data-filter="All" class="filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-transparent btn-primary-gradient text-white shadow-sm transition">
+        All Products
+      </button>
+      <button onclick="filterProducts('Serums')" data-filter="Serums" class="filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-amber-200 bg-amber-50/50 text-amber-900 hover:bg-amber-100 transition">
+        Serums
+      </button>
+      <button onclick="filterProducts('Cleansers')" data-filter="Cleansers" class="filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-teal-200 bg-teal-50/50 text-teal-900 hover:bg-teal-100 transition">
+        Cleansers
+      </button>
+      <button onclick="filterProducts('Sunscreens')" data-filter="Sunscreens" class="filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-sky-200 bg-sky-50/50 text-sky-900 hover:bg-sky-100 transition">
+        Sunscreens
+      </button>
+      <button onclick="filterProducts('Professional Kits')" data-filter="Professional Kits" class="filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-indigo-200 bg-indigo-50/50 text-indigo-900 hover:bg-indigo-100 transition">
+        Professional Kits
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+      <!-- Populated via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-20 border border-dashed border-brand-border rounded-lg">
+      <p class="text-sm text-brand-slate mb-3">No formulations match your search criteria.</p>
+      <button onclick="resetFilters()" class="rounded-full border border-brand-black px-5 py-2 text-xs font-medium text-brand-black hover:bg-brand-black hover:text-white transition">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- 6) Dedicated Professional Salon & Clinical Kits Section -->
+  <section id="kits" class="bg-brand-surface border-y border-brand-border py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div class="max-w-xl">
+          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-slate">Salon &amp; Clinical Systems</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-brand-black mt-1.5">
+            Professional Salon &amp; Clinical Kits
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate mt-2 leading-relaxed">
+            Multi-step clinical protocols inspired by professional salon treatments. Click any kit to inspect the complete step-by-step protocol and active breakdown.
+          </p>
+        </div>
+        <button onclick="filterProducts('Professional Kits'); document.getElementById('shop').scrollIntoView({behavior:'smooth'});" class="rounded-full border border-brand-black px-5 py-2.5 text-xs font-medium hover:bg-brand-black hover:text-white transition self-start md:self-auto">
+          Filter Kits in Catalog
+        </button>
+      </div>
+
+      <div id="kits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Clinical Standards Section -->
+  <section id="about" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-xl mb-12">
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-slate">Our Standard</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-brand-black mt-2">
+          Formulated on clinical evidence, not hype.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="border border-brand-border p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-black mb-2">01 / Transparency</p>
+          <p class="text-xs text-brand-slate leading-relaxed">
+            Every key active percentage is printed clearly on the front label with exact pH disclosures for barrier safety.
+          </p>
+        </div>
+        <div class="border border-brand-border p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-black mb-2">02 / Clean Base</p>
+          <p class="text-xs text-brand-slate leading-relaxed">
+            Fragrance-free, paraben-free, silicone-free, and sulfate-free clinical vehicles tailored for Indian skin types.
+          </p>
+        </div>
+        <div class="border border-brand-border p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-black mb-2">03 / Salon Efficacy</p>
+          <p class="text-xs text-brand-slate leading-relaxed">
+            Multi-step facial protocols engineered for dermatologists, estheticians, and high-hygiene home rituals.
+          </p>
+        </div>
+        <div class="border border-emerald-200 bg-emerald-50/40 rounded-xl p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-2">04 / Direct Value</p>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Marketed directly by Avir Beauty Essence—zero unnecessary markups, honest clinical pricing for salons and homes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9) Footer with Avir Beauty Essence Details -->
+  <footer class="bg-slate-900 text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Brand -->
+        <div>
+          <p class="tracking-[0.2em] font-semibold text-sm uppercase mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            ZUVRIN PROFESSIONAL
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Honest. Clinical. Professional. Dermatologist-tested retail skincare and salon-grade multi-step kits.
+          </p>
+          <p class="text-[11px] text-teal-300/90">Barrier-Safe • Paraben &amp; LLP-Free • Made in India</p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300 mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="#shop" onclick="filterProducts('All')" class="hover:text-teal-300 transition">Shop All</a></li>
+            <li><a href="#shop" onclick="filterProducts('Serums')" class="hover:text-teal-300 transition">Serums</a></li>
+            <li><a href="#shop" onclick="filterProducts('Cleansers')" class="hover:text-teal-300 transition">Cleansers</a></li>
+            <li><a href="#kits" class="hover:text-teal-300 transition">Professional Kits</a></li>
+            <li><a href="#about" class="hover:text-teal-300 transition">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Marketed By Details -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300 mb-4">Marketed By &amp; Customer Care</h4>
+          <div class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <p class="text-white font-semibold">Marketed By: Avir Beauty Essence</p>
+            <p class="text-slate-400">Plot no. 8, H.NO. 1333, Suleman Nagar Ghaziabad U.P. 201007</p>
+            <p>Customer Care No.: <a href="tel:+919870253454" class="text-teal-300 hover:text-white underline underline-offset-2 transition">+91 9870253454</a></p>
+            <p>Email: <a href="mailto:info@abessence.in" class="text-teal-300 hover:text-white underline underline-offset-2 transition">info@abessence.in</a></p>
+            <p>Website: <a href="https://www.abessence.in" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:text-white underline underline-offset-2 transition">www.abessence.in</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
+        <p>&copy; 2026 ZUVRIN PROFESSIONAL. All rights reserved.</p>
+        <p>Marketed By Avir Beauty Essence</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7) Quick View Modal -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 relative shadow-2xl">
+      <button onclick="closeQuickView()" aria-label="Close quick view" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-white border border-brand-border text-brand-black hover:bg-brand-black hover:text-white transition">
+        ✕
+      </button>
+      <div id="qv-visual" class="bg-brand-surface flex items-center justify-center p-10 min-h-[280px]"></div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="qv-category" class="text-[10px] font-semibold tracking-[0.18em] uppercase text-brand-slate mb-1.5"></p>
+          <h3 id="qv-name" class="text-xl font-semibold text-brand-black leading-snug mb-2"></h3>
+          <div class="flex items-center gap-3 mb-4">
+            <span id="qv-price" class="text-lg font-semibold text-brand-black"></span>
+            <span id="qv-size" class="text-xs text-brand-slate"></span>
+          </div>
+          <p id="qv-description" class="text-xs text-brand-slate leading-relaxed mb-5 pb-5 border-b border-brand-border"></p>
+
+          <div class="space-y-4 text-xs">
+            <div>
+              <p class="font-semibold text-brand-black uppercase tracking-wider text-[10px] mb-1">Key Actives</p>
+              <p id="qv-actives" class="text-brand-slate leading-relaxed"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <p id="qv-ph-label" class="font-semibold text-brand-black uppercase tracking-wider text-[10px] mb-0.5">pH Level</p>
+                <p id="qv-ph" class="text-brand-slate font-medium"></p>
+              </div>
+              <div>
+                <p class="font-semibold text-brand-black uppercase tracking-wider text-[10px] mb-0.5">Skin Type</p>
+                <p id="qv-skin-type" class="text-brand-slate font-medium"></p>
+              </div>
+            </div>
+            <div>
+              <p id="qv-usage-label" class="font-semibold text-brand-black uppercase tracking-wider text-[10px] mb-1">Usage Instructions</p>
+              <p id="qv-usage" class="text-brand-slate leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <button id="qv-add-btn" class="mt-7 w-full rounded-full btn-primary-gradient text-white text-xs font-semibold tracking-wider uppercase py-3.5 shadow-sm hover:shadow-md transition">
+          Add to Cart
+        </button>
+        <p class="mt-3 text-[10px] text-center text-brand-slate leading-relaxed">
+          Marketed By: <span class="text-brand-black font-medium">Avir Beauty Essence</span>, Plot no. 8, H.NO. 1333, Suleman Nagar Ghaziabad U.P. 201007 | <a href="tel:+919870253454" class="text-teal-700 hover:underline">+91 9870253454</a> | <a href="mailto:info@abessence.in" class="text-teal-700 hover:underline">info@abessence.in</a> | <a href="https://www.abessence.in" target="_blank" rel="noopener noreferrer" class="text-indigo-700 hover:underline">www.abessence.in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8) Slide-out Shopping Cart Drawer -->
+  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/40 hidden backdrop-blur-[1px]"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full drawer-transition">
+    <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between">
+      <h3 class="text-xs font-semibold uppercase tracking-widest text-brand-black">Shopping Cart (<span id="cart-header-count">0</span>)</h3>
+      <button onclick="closeCart()" aria-label="Close cart" class="w-8 h-8 rounded-full flex items-center justify-center text-brand-slate hover:bg-brand-surface hover:text-brand-black transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- ₹499 Free Shipping Progress Bar -->
+    <div class="px-6 py-3.5 bg-brand-surface border-b border-brand-border">
+      <p id="shipping-text" class="text-[11px] font-medium text-brand-black mb-2">
+        Add ₹499 more for Free Shipping
+      </p>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="shipping-bar" class="h-full shipping-gradient transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-5"></div>
+
+    <!-- Footer Summary -->
+    <div class="border-t border-brand-border p-6 bg-white">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs text-brand-slate">Subtotal</span>
+        <span id="cart-subtotal" class="text-base font-semibold text-brand-black">₹0</span>
+      </div>
+      <p class="text-[10px] text-neutral-500 mb-4">Inclusive of all taxes. Free shipping above ₹499.</p>
+      <button onclick="checkout()" class="w-full rounded-full btn-primary-gradient text-white text-xs font-semibold uppercase tracking-wider py-3.5 shadow-sm hover:shadow-md transition">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-brand-black text-white text-xs font-medium px-6 py-3 shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // Complete Product Catalog (6 Retail SKUs + 6 Professional Salon Kits)
+    const products = [
+      // Retail SKUs
+      {
+        id: 1,
+        name: "10% Niacinamide Serum",
+        shortLabel: "Niacinamide",
+        activeTag: "10%",
+        subTag: "+ Zinc PCA 1%",
+        category: "Serums",
+        size: "30 ml",
+        price: 499,
+        skinType: "Oily, Combination & Acne-Prone",
+        ph: "5.5 – 6.0",
+        description: "Targets enlarged pores, regulates excess sebum, and fades post-acne marks while supporting the skin barrier.",
+        actives: "Niacinamide (10%), Zinc PCA (1%), Aloe Barbadensis Leaf Juice.",
+        usage: "Apply 2–3 drops on clean, dry skin morning and evening before moisturizer.",
+        type: "amber-dropper",
+        bgTint: "bg-gradient-to-br from-amber-50 to-orange-50/70",
+        labelBand: "border-t-4 border-amber-400",
+        accentText: "text-amber-700",
+        badgeClass: "bg-amber-600 text-white border-transparent"
+      },
+      {
+        id: 2,
+        name: "2% Salicylic Acid Cleanser",
+        shortLabel: "Salicylic",
+        activeTag: "2% BHA",
+        subTag: "+ LHA Cleanser",
+        category: "Cleansers",
+        size: "100 ml",
+        price: 299,
+        skinType: "Oily & Acne-Prone Skin",
+        ph: "4.5 – 5.0",
+        description: "Deep-pore exfoliating gel cleanser that clears blackheads, dissolves excess oil, and helps prevent breakouts.",
+        actives: "Salicylic Acid (2%), Capryloyl Salicylic Acid (LHA), Panthenol (B5).",
+        usage: "Massage gently onto damp face for 30–60 seconds. Rinse thoroughly with lukewarm water.",
+        type: "tube",
+        bgTint: "bg-gradient-to-br from-teal-50 to-emerald-50/70",
+        labelBand: "border-t-4 border-teal-500",
+        accentText: "text-teal-700",
+        badgeClass: "bg-teal-600 text-white border-transparent"
+      },
+      {
+        id: 3,
+        name: "10% Vitamin C Brightening Serum",
+        shortLabel: "Vitamin C",
+        activeTag: "10%",
+        subTag: "+ Ferulic 0.5%",
+        category: "Serums",
+        size: "30 ml",
+        price: 599,
+        skinType: "All Skin Types",
+        ph: "3.5 – 4.0",
+        description: "Stable Ethyl Ascorbic Acid serum that visibly brightens dull skin, boosts radiance, and helps fade dark spots.",
+        actives: "3-O-Ethyl Ascorbic Acid (10%), Ferulic Acid (0.5%), Centella Asiatica.",
+        usage: "Apply 3–4 drops every morning on cleansed skin. Follow with SPF 50 sunscreen.",
+        type: "amber-dropper",
+        bgTint: "bg-gradient-to-br from-yellow-50 to-amber-50/80",
+        labelBand: "border-t-4 border-yellow-500",
+        accentText: "text-amber-800",
+        badgeClass: "bg-amber-500 text-white border-transparent"
+      },
+      {
+        id: 4,
+        name: "SPF 50 Transparent Gel Sunscreen",
+        shortLabel: "SPF 50",
+        activeTag: "PA++++",
+        subTag: "Transparent Gel",
+        category: "Sunscreens",
+        size: "50 g",
+        price: 399,
+        skinType: "All Skin Types (No White Cast)",
+        ph: "5.8 – 6.5",
+        description: "Weightless, invisible broad-spectrum gel sunscreen formulated to leave zero white cast and a natural matte finish.",
+        actives: "Uvinul A Plus, Tinosorb S, Niacinamide (2%), Vitamin E.",
+        usage: "Apply two finger-lengths evenly over face and neck 15 minutes before sun exposure.",
+        type: "tube",
+        bgTint: "bg-gradient-to-br from-sky-50 to-cyan-50/70",
+        labelBand: "border-t-4 border-sky-500",
+        accentText: "text-sky-700",
+        badgeClass: "bg-sky-600 text-white border-transparent"
+      },
+      {
+        id: 5,
+        name: "Ceramide Hydrating Cleanser",
+        shortLabel: "Ceramide",
+        activeTag: "+ Oat 1%",
+        subTag: "Hydrating Wash",
+        category: "Cleansers",
+        size: "100 ml",
+        price: 279,
+        skinType: "Dry, Normal & Sensitive Skin",
+        ph: "5.5",
+        description: "Non-stripping, pH-balanced gentle cleanser that removes dirt and sunscreen while replenishing essential skin lipids.",
+        actives: "Ceramide NP, Colloidal Oatmeal (1%), Glycerin, Allantoin.",
+        usage: "Apply to wet skin, massage in circular motions, and rinse with cool water.",
+        type: "tube",
+        bgTint: "bg-gradient-to-br from-rose-50 to-pink-50/70",
+        labelBand: "border-t-4 border-rose-400",
+        accentText: "text-rose-700",
+        badgeClass: "bg-rose-600 text-white border-transparent"
+      },
+      {
+        id: 6,
+        name: "Hyaluronic Acid + B5 Serum",
+        shortLabel: "Hyaluronic",
+        activeTag: "2% HA",
+        subTag: "+ Vitamin B5",
+        category: "Serums",
+        size: "30 ml",
+        price: 499,
+        skinType: "Dehydrated & All Skin Types",
+        ph: "5.5 – 6.2",
+        description: "Multi-molecular hyaluronic acid complex that delivers multi-layer hydration for visibly plump, supple skin.",
+        actives: "Multi-Molecular Hyaluronic Acid (2%), Panthenol (Vitamin B5).",
+        usage: "Apply 2–3 drops onto slightly damp skin AM & PM. Seal with a moisturizer.",
+        type: "frosted-dropper",
+        bgTint: "bg-gradient-to-br from-sky-50 to-indigo-50/70",
+        labelBand: "border-t-4 border-indigo-400",
+        accentText: "text-indigo-700",
+        badgeClass: "bg-indigo-600 text-white border-transparent"
+      },
+      {
+        id: 2,
+        name: "2% Salicylic Acid Cleanser",
+        shortLabel: "Salicylic",
+        activeTag: "2% BHA",
+        subTag: "+ LHA Cleanser",
+        category: "Cleansers",
+        size: "100 ml",
+        price: 299,
+        skinType: "Oily & Acne-Prone Skin",
+        ph: "4.5 – 5.0",
+        description: "Deep-pore exfoliating gel cleanser that clears blackheads, dissolves excess oil, and helps prevent breakouts.",
+        actives: "Salicylic Acid (2%), Capryloyl Salicylic Acid (LHA), Panthenol (B5).",
+        usage: "Massage gently onto damp face for 30–60 seconds. Rinse thoroughly with lukewarm water.",
+        type: "tube"
+      },
+      {
+        id: 3,
+        name: "10% Vitamin C Brightening Serum",
+        shortLabel: "Vitamin C",
+        activeTag: "10%",
+        subTag: "+ Ferulic 0.5%",
+        category: "Serums",
+        size: "30 ml",
+        price: 599,
+        skinType: "All Skin Types",
+        ph: "3.5 – 4.0",
+        description: "Stable Ethyl Ascorbic Acid serum that visibly brightens dull skin, boosts radiance, and helps fade dark spots.",
+        actives: "3-O-Ethyl Ascorbic Acid (10%), Ferulic Acid (0.5%), Centella Asiatica.",
+        usage: "Apply 3–4 drops every morning on cleansed skin. Follow with SPF 50 sunscreen.",
+        type: "amber-dropper"
+      },
+      {
+        id: 4,
+        name: "SPF 50 Transparent Gel Sunscreen",
+        shortLabel: "SPF 50",
+        activeTag: "PA++++",
+        subTag: "Transparent Gel",
+        category: "Sunscreens",
+        size: "50 g",
+        price: 399,
+        skinType: "All Skin Types (No White Cast)",
+        ph: "5.8 – 6.5",
+        description: "Weightless, invisible broad-spectrum gel sunscreen formulated to leave zero white cast and a natural matte finish.",
+        actives: "Uvinul A Plus, Tinosorb S, Niacinamide (2%), Vitamin E.",
+        usage: "Apply two finger-lengths evenly over face and neck 15 minutes before sun exposure.",
+        type: "tube"
+      },
+      {
+        id: 5,
+        name: "Ceramide Hydrating Cleanser",
+        shortLabel: "Ceramide",
+        activeTag: "+ Oat 1%",
+        subTag: "Hydrating Wash",
+        category: "Cleansers",
+        size: "100 ml",
+        price: 279,
+        skinType: "Dry, Normal & Sensitive Skin",
+        ph: "5.5",
+        description: "Non-stripping, pH-balanced gentle cleanser that removes dirt and sunscreen while replenishing essential skin lipids.",
+        actives: "Ceramide NP, Colloidal Oatmeal (1%), Glycerin, Allantoin.",
+        usage: "Apply to wet skin, massage in circular motions, and rinse with cool water.",
+        type: "tube"
+      },
+      {
+        id: 6,
+        name: "Hyaluronic Acid + B5 Serum",
+        shortLabel: "Hyaluronic",
+        activeTag: "2% HA",
+        subTag: "+ Vitamin B5",
+        category: "Serums",
+        size: "30 ml",
+        price: 499,
+        skinType: "Dehydrated & All Skin Types",
+        ph: "5.5 – 6.2",
+        description: "Multi-molecular hyaluronic acid complex that delivers multi-layer hydration for visibly plump, supple skin.",
+        actives: "Multi-Molecular Hyaluronic Acid (2%), Panthenol (Vitamin B5).",
+        usage: "Apply 2–3 drops onto slightly damp skin AM & PM. Seal with a moisturizer.",
+        type: "frosted-dropper"
+      },
+
+      // 6 Dedicated Professional Salon & Clinical Kits
+      {
+        id: 7,
+        name: "8-Step Anti-Pigmentation Kit",
+        shortLabel: "Anti-Pigment",
+        activeTag: "8-Step Kit",
+        subTag: "Clinical Salon Box",
+        category: "Professional Kits",
+        size: "8-Step Box",
+        price: 1099,
+        skinType: "Pigmented & Uneven Tone",
+        ph: "8 Steps",
+        description: "Complete salon-grade de-pigmentation system designed to reduce stubborn dark spots, melasma, and uneven skin tone.",
+        actives: "Alpha Arbutin (2%), Kojic Acid Dipalmitate, Niacinamide, Alginate Rubber Mask.",
+        usage: "1. Prep Cleanser • 2. Micro-Polish Scrub • 3. Pigment-Control Toner • 4. Active Ampoule • 5. Massage Cream • 6. Brightening Gel • 7. Rubber Peel-Off Mask • 8. SPF Finishing Shield.",
+        type: "kit-box",
+        badge: "8-Step Protocol",
+        kitTheme: "kit-theme-plum",
+        isLightText: true,
+        bgTint: "bg-gradient-to-br from-[#FBF2F6] via-[#F7E7EE] to-[#EFE0F2]",
+        badgeClass: "bg-[#6D2849] text-white",
+        hoverBorder: "hover:border-[#C06C84] hover:shadow-[0_14px_32px_-12px_rgba(109,40,73,0.28)]",
+        accentBar: "bg-[#F9A8D4]"
+      },
+      {
+        id: 8,
+        name: "7-Step MDA DTan & Glow Kit",
+        shortLabel: "MDA DTan",
+        activeTag: "7-Step Kit",
+        subTag: "Tan Removal & Glow",
+        category: "Professional Kits",
+        size: "7-Step Box",
+        price: 899,
+        skinType: "Sun-Tanned & Dull Skin",
+        ph: "7 Steps",
+        description: "Professional tan-reversal and luminosity facial kit formulated to lift stubborn sun tan and revive stressed skin.",
+        actives: "Mandelic Acid, Lactic Acid, Ethyl Ascorbic Acid, Licorice Extract, Kaolin Clay.",
+        usage: "1. Purifying Wash • 2. Exfoliating Scrub • 3. MDA DTan Pack • 4. Vitamin C Serum • 5. Glow Massage Cream • 6. Cooling Mask • 7. UV Protection Lotion.",
+        type: "kit-box",
+        badge: "7-Step Protocol",
+        kitTheme: "kit-theme-amber",
+        isLightText: false,
+        bgTint: "bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]/60",
+        badgeClass: "bg-[#B45309] text-white",
+        hoverBorder: "hover:border-[#D97706] hover:shadow-[0_14px_32px_-12px_rgba(217,119,6,0.28)]",
+        accentBar: "bg-[#78350F]"
+      },
+      {
+        id: 9,
+        name: "5-Step Hydra Lifting Facial Kit",
+        shortLabel: "Hydra Lifting",
+        activeTag: "5-Step Kit",
+        subTag: "Plump & Firm System",
+        category: "Professional Kits",
+        size: "5-Step Box",
+        price: 849,
+        skinType: "Dry, Mature & Dehydrated",
+        ph: "5 Steps",
+        description: "Intensive hydration and firming protocol engineered to restore bounce, smooth fine lines, and deeply replenish moisture.",
+        actives: "Multi-Molecular Hyaluronic Acid, Copper Peptides, Ceramide NP, Squalane.",
+        usage: "1. Hydra Gel Cleanser • 2. Enzyme Polish • 3. Peptide Lifting Serum • 4. Firming Massage Cream • 5. Hydro-Lock Mask.",
+        type: "kit-box",
+        badge: "5-Step Protocol",
+        kitTheme: "kit-theme-aqua",
+        isLightText: true,
+        bgTint: "bg-gradient-to-br from-[#F0F9FF] via-[#E0F2FE] to-[#BAE6FD]/70",
+        badgeClass: "bg-[#0369A1] text-white",
+        hoverBorder: "hover:border-[#0EA5E9] hover:shadow-[0_14px_32px_-12px_rgba(14,165,233,0.28)]",
+        accentBar: "bg-[#E0F2FE]"
+      },
+      {
+        id: 10,
+        name: "6-Step Bridal Glow & Radiance Kit",
+        shortLabel: "Bridal Glow",
+        activeTag: "6-Step Kit",
+        subTag: "Pre-Event Radiance",
+        category: "Professional Kits",
+        size: "6-Step Box",
+        price: 1199,
+        skinType: "All Skin Types",
+        ph: "6 Steps",
+        description: "Signature pre-event clinical facial delivering instant glass-like luminosity, smooth texture, and camera-ready radiance.",
+        actives: "Niacinamide, Pearl Peptide Complex, Alpha Arbutin, Vitamin C, Alginate Mask.",
+        usage: "1. Gentle Cleanser • 2. Radiance Polish • 3. Illuminating Essence • 4. Bridal Massage Cream • 5. Luminescence Rubber Mask • 6. Finishing Glow Serum.",
+        type: "kit-box",
+        badge: "6-Step Protocol",
+        kitTheme: "kit-theme-rose",
+        isLightText: true,
+        bgTint: "bg-gradient-to-br from-[#FFF1F2] via-[#FCE7F3] to-[#F3E8FF]",
+        badgeClass: "bg-[#9F1239] text-white",
+        hoverBorder: "hover:border-[#BE185D] hover:shadow-[0_14px_32px_-12px_rgba(190,24,93,0.28)]",
+        accentBar: "bg-[#FBCFE8]"
+      },
+      {
+        id: 11,
+        name: "4-Step Acne Clarifying Salon Kit",
+        shortLabel: "Acne Clarify",
+        activeTag: "4-Step Kit",
+        subTag: "Oil & Blemish Control",
+        category: "Professional Kits",
+        size: "4-Step Box",
+        price: 749,
+        skinType: "Oily & Acne-Prone Skin",
+        ph: "4 Steps",
+        description: "Non-comedogenic, pH-balanced clarifying salon kit to decongest pores, calm active redness, and control excess sebum.",
+        actives: "Salicylic Acid (2%), Tea Tree Distillate, Zinc PCA, Centella Asiatica (Cica).",
+        usage: "1. BHA Clarifying Cleanser • 2. Gentle Pore-Refining Gel • 3. Cica Soothing Serum • 4. Oil-Control Clay Mask.",
+        type: "kit-box",
+        badge: "4-Step Protocol",
+        kitTheme: "kit-theme-mint",
+        isLightText: true,
+        bgTint: "bg-gradient-to-br from-[#F0FDFA] via-[#CCFBF1] to-[#A7F3D0]/60",
+        badgeClass: "bg-[#0F766E] text-white",
+        hoverBorder: "hover:border-[#0D9488] hover:shadow-[0_14px_32px_-12px_rgba(13,148,136,0.28)]",
+        accentBar: "bg-[#99F6E4]"
+      },
+      {
+        id: 12,
+        name: "5-Step Korean Glass Skin Kit",
+        shortLabel: "Glass Skin",
+        activeTag: "5-Step Kit",
+        subTag: "K-Beauty Ritual",
+        category: "Professional Kits",
+        size: "5-Step Box",
+        price: 999,
+        skinType: "Normal, Dry & Combination",
+        ph: "5 Steps",
+        description: "K-Beauty inspired layering protocol designed to deliver translucent, dewy, mirror-like hydration without heaviness.",
+        actives: "Rice Water Ferment, Hyaluronic Acid, Panthenol (B5), Ceramides, Alginate Powder.",
+        usage: "1. Amino Gel Wash • 2. Rice Essence Toner • 3. Glass Hydration Serum • 4. Dewy Massage Cream • 5. Korean Alginate Rubber Mask.",
+        type: "kit-box",
+        badge: "5-Step Protocol",
+        kitTheme: "kit-theme-sage",
+        isLightText: true,
+        bgTint: "bg-gradient-to-br from-[#F7FEE7] via-[#ECFCCB] to-[#DCE8C8]",
+        badgeClass: "bg-[#3F6212] text-white",
+        hoverBorder: "hover:border-[#65A30D] hover:shadow-[0_14px_32px_-12px_rgba(101,163,13,0.28)]",
+        accentBar: "bg-[#D9F99D]"
+      }
+    ];
+
+    let activeFilter = 'All';
+    let searchQuery = '';
+    let cart = [];
+
+    // Custom CSS-rendered minimalist monochrome bottle, tube & kit box artwork
+    function getProductArtwork(product, size = 'card') {
+      const scale = size === 'modal' ? 'scale-110' : '';
+      if (product.type === 'amber-dropper' || product.type === 'frosted-dropper') {
+        const glassClass = product.type === 'amber-dropper' ? 'amber-glass' : 'frosted-glass';
+        return `
+          <div class="flex flex-col items-center ${scale} transition-transform duration-300 group-hover:-translate-y-1">
+            <div class="w-3.5 h-6 bg-brand-black rounded-t-sm"></div>
+            <div class="w-8 h-3.5 dropper-cap"></div>
+            <div class="w-24 h-36 ${glassClass} product-shadow flex items-end p-2">
+              <div class="w-full h-[80%] bg-white ${product.labelBand || ''} p-2 flex flex-col justify-between border border-neutral-100">
+                <div>
+                  <p class="text-[6.5px] font-bold tracking-[0.14em] uppercase text-brand-black">ZUVRIN</p>
+                  <p class="text-[5px] ${product.accentText || 'text-neutral-400'} tracking-wider font-semibold">PROFESSIONAL</p>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold leading-tight text-brand-black">${product.shortLabel}</p>
+                  <p class="text-[8px] font-semibold ${product.accentText || 'text-neutral-700'} mt-0.5">${product.activeTag}</p>
+                  <p class="text-[6px] text-neutral-500">${product.subTag}</p>
+                </div>
+                <div class="border-t border-neutral-200 pt-1 flex justify-between text-[5.5px] text-neutral-500">
+                  <span>pH ${product.ph.split(' ')[0]}</span>
+                  <span>${product.size}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (product.type === 'kit-box') {
+        const themeClass = product.kitTheme || '';
+        const textMain = product.isLightText === false ? 'text-[#271807]' : 'text-white';
+        const textSub = product.isLightText === false ? 'text-[#5C3A13]' : 'text-white/85';
+        const textMuted = product.isLightText === false ? 'text-[#6B4417]/80' : 'text-white/70';
+        const borderClass = product.isLightText === false ? 'border-[#92400E]/25' : 'border-white/25';
+        const chipClass = product.isLightText === false
+          ? 'border-[#78350F]/40 bg-white/40 text-[#451A03]'
+          : 'border-white/40 bg-white/15 text-white';
+        const stripeClass = product.accentBar || 'bg-white';
+
+        return `
+          <div class="flex items-center justify-center ${scale} transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
+            <div class="relative flex items-stretch product-shadow ${themeClass} rounded-[3px] overflow-hidden">
+              <div class="w-4 kit-box-themed-side border-r border-black/15"></div>
+              <div class="relative w-32 h-40 kit-box-themed-front ${textMain} p-3 flex flex-col justify-between border border-white/15">
+                <span class="absolute top-0 left-0 right-0 h-1 ${stripeClass}"></span>
+                <div class="flex items-start justify-between border-b ${borderClass} pb-1.5 pt-0.5">
+                  <div>
+                    <p class="text-[6.5px] font-bold tracking-[0.16em] uppercase ${textMain}">ZUVRIN</p>
+                    <p class="text-[5px] ${textMuted} tracking-[0.14em] uppercase">PROFESSIONAL</p>
+                  </div>
+                  <span class="text-[5.5px] border ${chipClass} rounded-sm px-1 py-0.5 uppercase font-semibold">Kit</span>
+                </div>
+                <div class="my-auto">
+                  <p class="text-[12.5px] font-bold leading-tight ${textMain} drop-shadow-sm">${product.shortLabel}</p>
+                  <p class="text-[8.5px] font-semibold ${textSub} mt-1">${product.activeTag}</p>
+                  <p class="text-[6.5px] ${textMuted} mt-0.5">${product.subTag}</p>
+                </div>
+                <div class="border-t ${borderClass} pt-1.5 flex justify-between text-[5.5px] ${textMuted} uppercase tracking-wider font-medium">
+                  <span>Clinical</span>
+                  <span>${product.size}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Tube artwork (Cleansers & Sunscreens)
+        return `
+          <div class="flex flex-col items-center ${scale} transition-transform duration-300 group-hover:-translate-y-1">
+            <div class="w-24 h-36 tube-body product-shadow border border-neutral-200 ${product.labelBand || ''} flex flex-col justify-between p-2.5">
+              <div class="border-b border-neutral-300 pb-1 flex justify-between items-center">
+                <p class="text-[6.5px] font-bold tracking-[0.14em] uppercase text-brand-black">ZUVRIN</p>
+                <p class="text-[5px] ${product.accentText || 'text-neutral-400'} font-semibold">${product.size}</p>
+              </div>
+              <div>
+                <p class="text-[12px] font-bold leading-tight text-brand-black">${product.shortLabel}</p>
+                <p class="text-[9px] font-semibold ${product.accentText || 'text-neutral-700'} mt-0.5">${product.activeTag}</p>
+                <p class="text-[6.5px] text-neutral-500 mt-0.5">${product.subTag}</p>
+              </div>
+              <div class="${product.badgeClass || 'bg-brand-black text-white'} text-[5.5px] uppercase tracking-widest text-center py-0.5 rounded-sm">
+                Derma-Tested
+              </div>
+            </div>
+            <div class="w-9 h-4 bg-brand-black"></div>
+          </div>
+        `;
+      }
+    }
+
+    // Render Main Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('product-count');
+
+      const filtered = products.filter(p => {
+        const matchesFilter = activeFilter === 'All' || p.category === activeFilter;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.actives.toLowerCase().includes(q) ||
+          p.skinType.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const isKit = p.type === 'kit-box';
+        const cardSurface = p.bgTint || 'bg-brand-surface';
+        const badgeStyle = p.badgeClass || 'bg-white border border-brand-border text-brand-charcoal';
+        const hoverStyle = isKit
+          ? `kit-card-hover ${p.hoverBorder}`
+          : 'hover:border-teal-400 hover:shadow-md';
+
+        return `
+        <article class="group flex flex-col border border-brand-border rounded-xl overflow-hidden bg-white ${hoverStyle} transition">
+          <div onclick="openQuickView(${p.id})" class="relative ${cardSurface} h-64 flex items-center justify-center cursor-pointer overflow-hidden">
+            <span class="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-wider ${badgeStyle} px-2.5 py-0.5 rounded-full shadow-sm">
+              ${p.badge || p.activeTag}
+            </span>
+            <span class="absolute top-3 right-3 text-[10px] font-medium text-brand-charcoal/80 bg-white/70 px-2 py-0.5 rounded-full">
+              ${p.size}
+            </span>
+            ${getProductArtwork(p)}
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <p class="text-[10px] font-semibold uppercase tracking-wider ${p.accentText || 'text-brand-slate'} mb-1">${p.category}</p>
+            <h3 onclick="openQuickView(${p.id})" class="text-sm font-semibold text-brand-black leading-snug mb-1.5 cursor-pointer hover:text-teal-700 transition">
+              ${p.name}
+            </h3>
+            <p class="text-xs text-brand-slate leading-relaxed mb-4 line-clamp-2">${p.description}</p>
+            <div class="mt-auto">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-brand-black">₹${p.price}</span>
+                <button onclick="openQuickView(${p.id})" class="text-[11px] font-medium text-teal-700 hover:text-indigo-700 underline">
+                  Quick View
+                </button>
+              </div>
+              <button onclick="addToCart(${p.id})" class="w-full rounded-full btn-primary-gradient text-white text-[11px] font-semibold uppercase tracking-wider py-2.5 shadow-sm hover:shadow-md transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    // Render Dedicated Professional Salon & Clinical Kits Section
+    function renderKitsSection() {
+      const kitsGrid = document.getElementById('kits-grid');
+      const kits = products.filter(p => p.category === 'Professional Kits');
+      kitsGrid.innerHTML = kits.map(p => `
+        <article class="group kit-card-hover flex flex-col border border-brand-border bg-white ${p.hoverBorder} transition overflow-hidden">
+          <div onclick="openQuickView(${p.id})" class="relative ${p.bgTint} h-64 flex items-center justify-center cursor-pointer overflow-hidden">
+            <span class="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-wider ${p.badgeClass} px-3 py-1 rounded-full shadow-sm">
+              ${p.badge}
+            </span>
+            <span class="absolute top-3 right-3 text-[10px] font-medium text-brand-charcoal/75 bg-white/70 backdrop-blur-sm px-2 py-0.5 rounded-full">
+              ${p.size}
+            </span>
+            ${getProductArtwork(p)}
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <p class="text-[10px] font-medium uppercase tracking-wider text-brand-slate mb-1">${p.skinType}</p>
+            <h3 onclick="openQuickView(${p.id})" class="text-sm font-semibold text-brand-black leading-snug mb-1.5 cursor-pointer hover:underline">
+              ${p.name}
+            </h3>
+            <p class="text-xs text-brand-slate leading-relaxed mb-4 line-clamp-2">${p.description}</p>
+            <div class="mt-auto">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-brand-black">₹${p.price}</span>
+                <button onclick="openQuickView(${p.id})" class="text-[11px] font-medium text-brand-slate hover:text-brand-black underline">
+                  View Protocol
+                </button>
+              </div>
+              <button onclick="addToCart(${p.id})" class="w-full rounded-full bg-brand-black text-white text-[11px] font-semibold uppercase tracking-wider py-2.5 hover:bg-brand-charcoal transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Logic
+    function filterProducts(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border border-transparent btn-primary-gradient text-white shadow-sm transition';
+        } else {
+          const styles = {
+            'All': 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100',
+            'Serums': 'border-amber-200 bg-amber-50/50 text-amber-900 hover:bg-amber-100',
+            'Cleansers': 'border-teal-200 bg-teal-50/50 text-teal-900 hover:bg-teal-100',
+            'Sunscreens': 'border-sky-200 bg-sky-50/50 text-sky-900 hover:bg-sky-100',
+            'Professional Kits': 'border-indigo-200 bg-indigo-50/50 text-indigo-900 hover:bg-indigo-100',
+          };
+          btn.className = `filter-btn shrink-0 rounded-full px-5 py-2 text-xs font-medium border ${styles[btn.dataset.filter] || styles['All']} transition`;
+        }
+      });
+      renderProducts();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      filterProducts('All');
+    }
+
+    // Quick View Modal
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      const qvVisual = document.getElementById('qv-visual');
+      qvVisual.className = `${p.type === 'kit-box' ? p.bgTint : 'bg-brand-surface'} flex items-center justify-center p-10 min-h-[280px] transition-colors`;
+      qvVisual.innerHTML = getProductArtwork(p, 'modal');
+      document.getElementById('qv-category').textContent = p.category;
+      document.getElementById('qv-name').textContent = p.name;
+      document.getElementById('qv-price').textContent = `₹${p.price}`;
+      document.getElementById('qv-size').textContent = `• ${p.size}`;
+      document.getElementById('qv-description').textContent = p.description;
+      document.getElementById('qv-actives').textContent = p.actives;
+      document.getElementById('qv-ph-label').textContent = p.category === 'Professional Kits' ? 'Protocol' : 'pH Level';
+      document.getElementById('qv-ph').textContent = p.ph;
+      document.getElementById('qv-skin-type').textContent = p.skinType;
+      document.getElementById('qv-usage-label').textContent = p.category === 'Professional Kits' ? 'Step-by-Step Protocol' : 'Usage Instructions';
+      document.getElementById('qv-usage').textContent = p.usage;
+
+      document.getElementById('qv-add-btn').onclick = () => {
+        addToCart(p.id);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Shopping Cart Logic
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-header-count').textContent = totalItems;
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+
+      // ₹499 Free Shipping Progress Bar
+      const threshold = 499;
+      const pct = Math.min((subtotal / threshold) * 100, 100);
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      const shippingText = document.getElementById('shipping-text');
+      shippingText.textContent = subtotal >= threshold
+        ? "Free Shipping unlocked!"
+        : `Add ₹${threshold - subtotal} more for Free Shipping`;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="text-sm text-brand-slate mb-4">Your cart is empty.</p>
+            <button onclick="closeCart()" class="rounded-full border border-brand-black px-6 py-2 text-xs font-medium hover:bg-brand-black hover:text-white transition">
+              Continue Shopping
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 pb-5 border-b border-brand-border">
+          <div class="w-16 h-20 bg-brand-surface flex items-center justify-center shrink-0 border border-brand-border">
+            <span class="text-[8px] font-bold tracking-wider uppercase text-center px-1">${item.shortLabel}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="text-xs font-semibold text-brand-black leading-snug truncate">${item.name}</h4>
+              <button onclick="removeFromCart(${item.id})" class="text-[11px] text-neutral-400 hover:text-brand-black">✕</button>
+            </div>
+            <p class="text-[11px] text-brand-slate mt-0.5">${item.size} • ₹${item.price}</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center border border-brand-border rounded-full overflow-hidden">
+                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 text-xs hover:bg-brand-surface">−</button>
+                <span class="w-7 text-center text-xs font-medium">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 text-xs hover:bg-brand-surface">+</button>
+              </div>
+              <span class="text-xs font-semibold text-brand-black">₹${item.price * item.qty}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty.');
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      cart = [];
+      updateCartUI();
+      closeCart();
+      showToast(`Order placed! Total: ₹${total}. Thank you for choosing Zuvrin Professional.`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileNav);
+    document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
+
+    document.getElementById('search-toggle-btn').addEventListener('click', () => {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input').focus();
+      }
+    });
+
+    document.getElementById('search-close-btn').addEventListener('click', () => {
+      document.getElementById('search-bar').classList.add('hidden');
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderProducts();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'quick-view-modal') closeQuickView();
+    });
+
+    // Initialize storefront
+    renderProducts();
+    renderKitsSection();
+    updateCartUI();
+  </script>
+</body>
+</html>
